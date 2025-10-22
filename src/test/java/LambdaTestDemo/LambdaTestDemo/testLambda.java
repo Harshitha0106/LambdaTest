@@ -78,7 +78,6 @@ System.out.println("xOffset:" +Offset);
 int adjustXoffset=x0ffset - 185;
 // Locate the element that displays the current slider value
 WebElement output = driver. findElement(By.id("range"));
-
 Actions act = new Actions (driver);
 act. dragAndDropBy(slider, adjustXOffset, 0). perform();
 Thread.sleep(400);
@@ -86,7 +85,54 @@ string actvalue=driver.findElement(By.xpath("//output [@id='rangeSuccess']")).ge
 Assert.assertEquals(actvalue,String.valuef(tragetValue),"The slider value did not update correctly");
 }
 
+@Test
+	public void testScenarioThree throws InterruptedException{
+	driver.get("https://www.lambdatest.com/selenium-playground/");
+driver.findElement (By.xpath("//a[normalize-space()=Input Form Submit"]")).click();
+driver.findElement (By.xpath("//button[normalize-space()='Submit"]")).click();
+Thread.sleep(400);
+WebElement nameField=driver.findElement(By.id("name")) ;
+JavascriptExecutor js=(JavascriptExecutor)driver;
+String validationMessage=(String) js.executeScript("return arguments[0].validationMessage;",nameField);
+System.out.println("Validation message: "+validationMessage);
+Thread.sleep(200);
+Assert.assertEquals(validationMessage, "Please fill in this field.");
+Thread.sleep(200);
+nameField.sendkeys ("Harshitha"); 
+driver.findElement(By.id("inputEmail4")).sendkeys("test0103@gmail.com");
+driver.findElement(By.id("inputPassword4")).sendkeys("test231");
+driver. findElement(By.id( "company")).sendKeys("abc");
+driver. findElement (By. id( "websitename")).sendkeys("www.abc.com");
+Thread.sleep(200);
+WebElement countryDropdown=driver.findElement(By.xpath("//select[@name='country']")) ;
+countryDropdown.click();
+Select sel=new Select(countryDropdown);
+sel.selectByVisibleText("United States");
+Thread.sleep(300);
+driver.findElement(By.id("inputCity")).sendkeys("hyderabad"); 
+driver.findElement(By.id("inputAddress1")).sendkeys("balapur");
+driver.findElement(By.id("inputAddress2")).sendKeys("Balapur x roads");
+driver.findElement(By.xpath("//input[@id= inputState']")).sendkeys("Telangana");
+driver.findElement(By.id("inputZip")).sendKeys("500097"); 
+driver.findElement(By.xpath("//button[normalize-space()= Submit]")).click();
+Thread.sleep(200);
+String actualText=driver.findElement(By.xpath"//p[@class= success-msg hidden ").getText ();
+String expectedText= "Thanks for contacting us, we will get back to you shortly.";
+Assert.assertEquals(actualText, expectedText, "The texts from actualText and expectedText do not match! ");
+
+}
+
+@AfterClass
+public void teardown() throws Exception {
+if (driver != null) {
+((JavascriptExecutor) driver) .executeScript("lambda-status=" + status) ;
+driver. quit();
+}
+}
 	}
+
+	
+
 
 
 
